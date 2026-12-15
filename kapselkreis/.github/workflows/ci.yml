@@ -1,0 +1,58 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        db: [h2, postgres]
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_DB: test, POSTGRES_USER: test, POSTGRES_PASSWORD: test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U test" --health-interval 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: maven }
+      - name: Tests (${{ matrix.db }})
+        run: mvn -B verify
+        working-directory: backend
+        env:
+          TEST_DB_URL: ${{ matrix.db == 'postgres' && 'jdbc:postgresql://localhost:5432/test' || 'jdbc:h2:mem:test;DB_CLOSE_DELAY=-1' }}
+          TEST_DB_USER: ${{ matrix.db == 'postgres' && 'test' || 'sa' }}
+          TEST_DB_PASSWORD: ${{ matrix.db == 'postgres' && 'test' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "backend-testbericht-${{ matrix.db }}", path: backend/target/surefire-reports }
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci && npm test && npm run build
+        working-directory: frontend
+  e2e:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Gesamte Anwendung mit PostgreSQL starten
+        run: |
+          docker compose up --build -d
+          timeout 180 sh -c 'until curl -sf http://localhost:8080/api/stats; do sleep 3; done'
+      - name: Klick-Test mit Screenshots
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+          node smoke.mjs
+        working-directory: e2e
+      - if: always()
+        run: docker compose logs app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots, path: e2e/screenshots }

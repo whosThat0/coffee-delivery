@@ -1,0 +1,27 @@
+# Lokal wie in Produktion: docker compose up --build  ->  http://localhost:8080
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: kapselkreis
+      POSTGRES_USER: kapselkreis
+      POSTGRES_PASSWORD: nur-lokal
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kapselkreis"]
+      interval: 3s
+      retries: 20
+  app:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_HOST: db
+      DB_NAME: kapselkreis
+      DB_USER: kapselkreis
+      DB_PASSWORD: nur-lokal
+      ADMIN_KEY: demo-admin
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  dbdata:

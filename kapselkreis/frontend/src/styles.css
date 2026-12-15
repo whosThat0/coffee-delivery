@@ -1,0 +1,32 @@
+:root { --ink: #2b1d14; --accent: #7a4a24; --bg: #faf6f0; --card: #fff; --line: #e6dccf; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+header { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; padding: 1rem; border-bottom: 1px solid var(--line); background: var(--card); }
+.logo { font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+a { color: var(--accent); }
+nav a.active { font-weight: 700; }
+main { max-width: 56rem; margin: 0 auto; padding: 1rem; }
+footer { text-align: center; padding: 2rem 1rem; font-size: .85rem; opacity: .7; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+article { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; }
+form { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; max-width: 28rem; margin: 1rem 0; }
+label { display: flex; flex-direction: column; width: 100%; gap: .25rem; }
+.inline { max-width: 20rem; }
+input, select { font: inherit; padding: .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+input[type=checkbox] { align-self: flex-start; }
+button, .button { font: inherit; cursor: pointer; background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: .5rem 1rem; text-decoration: none; display: inline-block; }
+button:disabled { opacity: .5; }
+.secondary { background: #8d8279; }
+.danger { background: #a3302a; }
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.price { font-weight: 700; }
+.note { font-size: .85rem; opacity: .8; margin: 0; }
+.error { color: #a3302a; }
+.success { color: #2f6b34; }
+.stat { margin-top: 1.5rem; }
+code { overflow-wrap: anywhere; background: var(--card); padding: .2rem .4rem; border: 1px solid var(--line); border-radius: 4px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--line); }
+li { margin-bottom: .4rem; }

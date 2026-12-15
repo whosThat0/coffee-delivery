@@ -1,0 +1,20 @@
+databases:
+  - name: kapselkreis-db
+    plan: free
+    region: frankfurt
+    databaseName: kapselkreis
+services:
+  - type: web
+    name: kapselkreis
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/stats
+    envVars:
+      - { key: SPRING_PROFILES_ACTIVE, value: prod }
+      - { key: ADMIN_KEY, generateValue: true }
+      - { key: DB_HOST, fromDatabase: { name: kapselkreis-db, property: host } }
+      - { key: DB_PORT, fromDatabase: { name: kapselkreis-db, property: port } }
+      - { key: DB_NAME, fromDatabase: { name: kapselkreis-db, property: database } }
+      - { key: DB_USER, fromDatabase: { name: kapselkreis-db, property: user } }
+      - { key: DB_PASSWORD, fromDatabase: { name: kapselkreis-db, property: password } }
