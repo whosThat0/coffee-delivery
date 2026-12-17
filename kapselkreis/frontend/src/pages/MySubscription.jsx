@@ -95,43 +95,47 @@ export default function MySubscription() {
             <article><h3>{chf(sub.bonusChf)}</h3><p>Rückgabe-Bonus</p></article>
           </div>
 
-          <form onSubmit={giveBack}>
-            <h2>Kapseln zurückgeben</h2>
-            <label>Anzahl Kapseln
-              <input type="number" min="1" max="1000" required value={quantity} onChange={(e) => setQuantity(e.target.value)} />
-            </label>
-            <button>Rückgabe erfassen</button>
-          </form>
-          {returns.length > 0 && (
-            <ul>
-              {returns.map((r) => (
-                <li key={r.id}>{new Date(r.returnedAt).toLocaleDateString('de-CH')}: {r.quantity} Kapseln</li>
-              ))}
-            </ul>
-          )}
+          <div className="subscription-layout">
+            <section className="subscription-returns">
+              <form onSubmit={giveBack}>
+                <h2>Kapseln zurückgeben</h2>
+                <label>Anzahl Kapseln
+                  <input type="number" min="1" max="1000" required value={quantity} onChange={(e) => setQuantity(e.target.value)} />
+                </label>
+                <button>Rückgabe erfassen</button>
+              </form>
+              {returns.length > 0 && (
+                <ul>
+                  {returns.map((r) => (
+                    <li key={r.id}>{new Date(r.returnedAt).toLocaleDateString('de-CH')}: {r.quantity} Kapseln</li>
+                  ))}
+                </ul>
+              )}
+            </section>
 
-          {sub.status !== 'CANCELLED' && (
-            <form onSubmit={save}>
-              <h2>Abo ändern</h2>
-              <label>Abo-Modell
-                <select value={form.planId} onChange={change('planId')}>
-                  {plans.map((p) => <option key={p.id} value={p.id}>{p.name} ({chf(p.monthlyPrice)})</option>)}
-                </select>
-              </label>
-              <label>Kaffee
-                <select value={form.coffeeId} onChange={change('coffeeId')}>
-                  {coffees.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                </select>
-              </label>
-              <label>Lieferadresse <input value={form.address} required maxLength={200} onChange={change('address')} /></label>
-              <label>Status
-                <select value={form.status} onChange={change('status')}>
-                  {Object.entries(STATUS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                </select>
-              </label>
-              <button>Änderungen speichern</button>
-            </form>
-          )}
+            {sub.status !== 'CANCELLED' && (
+              <form className="subscription-editor" onSubmit={save}>
+                <h2>Abo ändern</h2>
+                <label>Abo-Modell
+                  <select value={form.planId} onChange={change('planId')}>
+                    {plans.map((p) => <option key={p.id} value={p.id}>{p.name} ({chf(p.monthlyPrice)})</option>)}
+                  </select>
+                </label>
+                <label>Kaffee
+                  <select value={form.coffeeId} onChange={change('coffeeId')}>
+                    {coffees.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                  </select>
+                </label>
+                <label>Lieferadresse <input value={form.address} required maxLength={200} onChange={change('address')} /></label>
+                <label>Status
+                  <select value={form.status} onChange={change('status')}>
+                    {Object.entries(STATUS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                  </select>
+                </label>
+                <button>Änderungen speichern</button>
+              </form>
+            )}
+          </div>
 
           <p className="actions">
             <button type="button" className="secondary" onClick={() => { saveCode(''); setSub(null); setCode('') }}>Abmelden</button>

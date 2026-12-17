@@ -23,10 +23,12 @@ export default function Home() {
       <section className="hero">
         <h1>Guter Kaffee zuhause, Kapseln im Kreislauf</h1>
         <p>Maschine und Kapseln im Abo. Leere Kapseln gibst du zurück und erhältst 5 Rappen pro Stück gutgeschrieben.</p>
-        <Link to="/bestellen" className="button">Abo bestellen</Link>
-        <p className="stat">
-          Rückgabequote: <strong>{data.stats.returnRatePercent} %</strong> (Ziel: {data.stats.targetPercent} %)
-        </p>
+        <div className="hero-actions">
+          <Link to="/bestellen" className="button">Abo bestellen</Link>
+          <p className="stat">
+            Rückgabequote: <strong>{data.stats.returnRatePercent} %</strong> (Ziel: {data.stats.targetPercent} %)
+          </p>
+        </div>
       </section>
 
       <h2>Abo-Modelle</h2>
