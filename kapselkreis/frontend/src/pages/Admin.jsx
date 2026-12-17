@@ -97,38 +97,46 @@ export default function Admin() {
       {Object.entries(RESOURCES).map(([type, config]) => (
         <section key={type}>
           <h2>{config.title}</h2>
-          <ul>
-            {data[type].map((item) => (
-              <li key={item.id}>
-                {item.name}{type === 'plans' && ` (${chf(item.monthlyPrice)})`}{' '}
-                <button className="secondary" onClick={() => setEditing({ type, item })}>Bearbeiten</button>{' '}
-                <button className="danger" onClick={() => window.confirm(`${item.name} löschen?`) && run(() => api(`/${type}/${item.id}`, { method: 'DELETE', adminKey }))}>
-                  Löschen
-                </button>
-              </li>
-            ))}
-          </ul>
-          <button onClick={() => setEditing({ type, item: emptyItem(type) })}>Neu: {config.title}</button>
-          {editing?.type === type && (
-            <form onSubmit={save}>
-              {config.fields.map(([key, label, kind]) => (
-                <label key={key}>{label}
-                  <input
-                    type={kind}
-                    step={key === 'monthlyPrice' ? '0.05' : undefined}
-                    required={kind !== 'checkbox'}
-                    {...(kind === 'checkbox' ? { checked: editing.item[key] } : { value: editing.item[key] })}
-                    onChange={(e) => setEditing({
-                      type,
-                      item: { ...editing.item, [key]: kind === 'checkbox' ? e.target.checked : e.target.value },
-                    })}
-                  />
-                </label>
-              ))}
-              <button>Speichern</button>{' '}
-              <button type="button" className="secondary" onClick={() => setEditing(null)}>Abbrechen</button>
-            </form>
-          )}
+          <div className="resource-layout">
+            <div className="resource-list">
+              <ul>
+                {data[type].map((item) => (
+                  <li key={item.id} className={editing?.type === type && editing.item.id === item.id ? 'resource-item active' : 'resource-item'}>
+                    <span>{item.name}{type === 'plans' && ` (${chf(item.monthlyPrice)})`}</span>
+                    <span className="resource-actions">
+                      <button className="secondary" onClick={() => setEditing({ type, item })}>Bearbeiten</button>
+                      <button className="danger" onClick={() => window.confirm(`${item.name} löschen?`) && run(() => api(`/${type}/${item.id}`, { method: 'DELETE', adminKey }))}>
+                        Löschen
+                      </button>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <button onClick={() => setEditing({ type, item: emptyItem(type) })}>Neu: {config.title}</button>
+            </div>
+            {editing?.type === type && (
+              <form className="resource-editor" onSubmit={save}>
+                {config.fields.map(([key, label, kind]) => (
+                  <label key={key}>{label}
+                    <input
+                      type={kind}
+                      step={key === 'monthlyPrice' ? '0.05' : undefined}
+                      required={kind !== 'checkbox'}
+                      {...(kind === 'checkbox' ? { checked: editing.item[key] } : { value: editing.item[key] })}
+                      onChange={(e) => setEditing({
+                        type,
+                        item: { ...editing.item, [key]: kind === 'checkbox' ? e.target.checked : e.target.value },
+                      })}
+                    />
+                  </label>
+                ))}
+                <div className="actions">
+                  <button>Speichern</button>
+                  <button type="button" className="secondary" onClick={() => setEditing(null)}>Abbrechen</button>
+                </div>
+              </form>
+            )}
+          </div>
         </section>
       ))}
     </>

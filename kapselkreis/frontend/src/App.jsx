@@ -8,7 +8,10 @@ export default function App() {
   return (
     <>
       <header>
-        <NavLink to="/" className="logo">Kapselkreis</NavLink>
+        <NavLink to="/" className="logo" aria-label="Coffee Delivery Startseite">
+          <span className="logo-mark" aria-hidden="true">C</span>
+          <span>Coffee Delivery</span>
+        </NavLink>
         <nav>
           <NavLink to="/bestellen">Abo bestellen</NavLink>
           <NavLink to="/abo">Mein Abo</NavLink>
