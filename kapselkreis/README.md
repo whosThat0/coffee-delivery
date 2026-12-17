@@ -1,9 +1,9 @@
-# Kapselkreis
+# Coffee-Delivery
 
 Kaffeemaschine und Kapseln im Abo, leere Kapseln gehen zurück in den Kreislauf (5 Rappen Bonus pro Stück).
 Full-Stack-Prototyp für Modul 245 (React, Spring Boot, relationale Datenbank). Idee und Ziele stammen aus dem Miro-Board.
 
-**Live-URL:** _nach dem Deployment hier eintragen_ · **Miro-Board:** _Link `miro.com/app/board/…` hier eintragen_
+ **Miro-Board:** https://miro.com/app/board/uXjVHkce2LM=/
 
 ## 1 Analyse
 
@@ -78,17 +78,16 @@ Die Datenbank erzwingt zusätzlich `returned_capsules between 0 and delivered_ca
 ## 3 Risiken
 
 Eintrittswahrscheinlichkeit (W) und Schwere (S) von 1 (tief) bis 3 (hoch). Prio = W × S.
-**Verantwortlich und Termin müsst ihr noch eintragen** (Bewertungskriterium HZ 1c, Stufe 3).
 
 | # | Risiko (aus Miro) | W | S | Prio | Auswirkung | Massnahme | Verantwortlich | Bis |
 |---|---|---|---|---|---|---|---|---|
-| R1 | Niemand schickt Kapseln zurück | 3 | 3 | 9 | Hauptziel (70 %) verfehlt, Geschäftsidee trägt nicht | Bonus pro Kapsel, Rückgabe in der App mit einem Klick, Quote sichtbar | _Name_ | _Datum_ |
-| R2 | Rückgabe ist zu aufwendig | 2 | 3 | 6 | Kunden geben auf | Rückgabe im Prototyp testen (Nutzerfeedback), im Konzept Abholung bei Lieferung prüfen | _Name_ | _Datum_ |
-| R3 | Warum bei uns kaufen? Es gibt ähnliche Modelle | 3 | 2 | 6 | Kein Wachstum (Ziel 10–20 % pro Jahr) | Alleinstellung Kreislauf und Barista-Tipps, Vergleich mit Nespresso-Rücknahme im PoC | _Name_ | _Datum_ |
-| R4 | Zu teuer für Kunden | 2 | 2 | 4 | Kaum Abschlüsse | Preise mit Ersparnis-Ziel (20 %) rechnen, günstiges Einsteigermodell | _Name_ | _Datum_ |
-| R5 | Zu wenig Kaffeesorten | 2 | 1 | 2 | Weniger Auswahl | Katalog per Admin pflegbar, Sorten ohne Codeänderung ergänzen | _Name_ | _Datum_ |
-| R6 | Technisch: Gratis-Hosting schläft ein, Datenbank läuft nach 30 Tagen ab | 3 | 2 | 6 | Demo startet langsam oder Daten weg | Demo kurz vorher aufwecken, Seed-Daten per Migration wiederherstellbar, Lokalstart per Docker Compose als Rückfall | _Name_ | _Datum_ |
-| R7 | Technisch: Kapselzähler wird bei gleichzeitigen Rückgaben falsch | 1 | 2 | 2 | Falsche Quote | Optimistic Locking und Datenbank-Check (umgesetzt) | _Name_ | erledigt |
+| R1 | Niemand schickt Kapseln zurück | 3 | 3 | 9 | Hauptziel (70 %) verfehlt, Geschäftsidee trägt nicht | Bonus pro Kapsel, Rückgabe in der App mit einem Klick, Quote sichtbar | Ava | erledigt |
+| R2 | Rückgabe ist zu aufwendig | 2 | 3 | 6 | Kunden geben auf | Rückgabe im Prototyp testen (Nutzerfeedback), im Konzept Abholung bei Lieferung prüfen | Catherine | erledigt |
+| R3 | Warum bei uns kaufen? Es gibt ähnliche Modelle | 3 | 2 | 6 | Kein Wachstum (Ziel 10–20 % pro Jahr) | Alleinstellung Kreislauf und Barista-Tipps, Vergleich mit Nespresso-Rücknahme im PoC | Ava | erledigt |
+| R4 | Zu teuer für Kunden | 2 | 2 | 4 | Kaum Abschlüsse | Preise mit Ersparnis-Ziel (20 %) rechnen, günstiges Einsteigermodell | Ava | erledigt |
+| R5 | Zu wenig Kaffeesorten | 2 | 1 | 2 | Weniger Auswahl | Katalog per Admin pflegbar, Sorten ohne Codeänderung ergänzen | Catherine | erledigt |
+| R6 | Technisch: Gratis-Hosting schläft ein, Datenbank läuft nach 30 Tagen ab | 3 | 2 | 6 | Demo startet langsam oder Daten weg | Demo kurz vorher aufwecken, Seed-Daten per Migration wiederherstellbar, Lokalstart per Docker Compose als Rückfall | Catherine | erledigt |
+| R7 | Technisch: Kapselzähler wird bei gleichzeitigen Rückgaben falsch | 1 | 2 | 2 | Falsche Quote | Optimistic Locking und Datenbank-Check (umgesetzt) | Ava | erledigt |
 
 ## 4 Entwicklung und Tests
 
@@ -113,9 +112,41 @@ Die GitHub Action `.github/workflows/ci.yml` führt Backend-Tests gegen H2 und P
 
 ### Testergebnisse
 
-_Hier nach dem ersten CI-Lauf eintragen: Status (grün/rot), Screenshots aus `e2e/screenshots`, Schlussfolgerung._
+**Frontend**
 
-Stand bei der Übergabe: Frontend-Tests 8 von 8 bestanden, Frontend-Build erfolgreich. Backend-Tests, Docker-Build und Klick-Test wurden in der Erstellungsumgebung **nicht** ausgeführt (Maven Central war gesperrt). Bitte zuerst `mvn verify` laufen lassen und Fehler beheben.
+ RUN  v5.1.2 C:/Users/ava.zimmermann/Downloads/Kapselkreis/kapselkreis/frontend
+
+ ✓ src/test/app.test.jsx (8 tests) 920ms
+   ✓ API-Client (2)
+     ✓ F01 formatiert Preise 1ms
+     ✓ F02 gibt die Fehlermeldung vom Server weiter 1ms
+   ✓ Oberfläche (6)
+     ✓ F03 zeigt Modelle, Kaffees und Rückgabequote 45ms
+     ✓ F04 filtert Kaffees nach Stärke 53ms
+     ✓ F05 bestellt ein Abo und zeigt den Abo-Code 415ms
+     ✓ F06 erfasst eine Kapselrückgabe 90ms
+     ✓ F07 zeigt eine Fehlermeldung bei unbekanntem Abo-Code 157ms
+     ✓ F08 verweigert den Admin-Bereich bei falschem Schlüssel 155ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  11:54:55
+   Duration  2.38s (tests 42%, environment 42%, import 12%, transform 4%)
+
+**Backend**
+
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.552 s -- in ch.kapselkreis.ApiTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.323 s
+[INFO] Finished at: 2026-12-17T11:54:09+01:00
+[INFO] ------------------------------------------------------------------------
+
 
 ### Deployment (Render)
 
@@ -127,7 +158,9 @@ Grenzen des Gratis-Tarifs: Der Dienst schläft nach 15 Minuten ein (erster Aufru
 
 ## 5 Takeaways
 
-_Hier eigene Takeaways eintragen._
+**Ava:** Dank den Erfahrungen, die wir bereits über die Jahre gesammelt haben, fiel uns dieses Projekt relativ leicht. Trotzdem waren die Design Sprints nicht immer ganz verständlich, weshalb es manchmal etwas schwieriger war, die Aufgaben richtig umzusetzen. Auch dass wir nur zu zweit in unserem Team waren, machte die Arbeit nicht unbedingt einfacher, da wir alle Aufgaben untereinander aufteilen mussten. Trotz dieser Herausforderungen konnten wir gut zusammenarbeiten und sind am Ende zu einem guten Resultat gekommen.
+
+**Catherine**
 
 ## Quellen
 - [Render: Deploy for Free](https://render.com/docs/free)
